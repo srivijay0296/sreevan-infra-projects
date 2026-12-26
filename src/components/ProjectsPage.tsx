@@ -1,48 +1,40 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { ArrowRight, Play, Search } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import { projectCategories, projects, type ProjectCategory } from '../data/projects'
+import WalkthroughModal, { type WalkthroughItem } from './WalkthroughModal'
+
+const walkthroughItems: WalkthroughItem[] = projects.map(project => ({
+  title: project.title,
+  eyebrow: `${project.category.toUpperCase()} · 3D WALKTHROUGH`,
+  image: project.image,
+  alt: project.alt,
+  summary: project.description,
+  highlights: [
+    `Category: ${project.category}`,
+    'Custom material & finish options',
+    'Free site consultation',
+    'Turnkey execution available',
+  ],
+  serviceName: project.category,
+}))
 
 export default function ProjectsPage() {
   const [category, setCategory] = useState<ProjectCategory | 'All'>('All')
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const filteredProjects = useMemo(() => projects.filter(project => {
     const matchesCategory = category === 'All' || project.category === category
     const terms = `${project.title} ${project.category} ${project.description}`.toLowerCase()
     return matchesCategory && terms.includes(query.trim().toLowerCase())
   }), [category, query])
-  const selectedProject = selectedIndex === null ? null : projects[selectedIndex]
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (selectedProject && !dialog.open) dialog.showModal()
-    if (!selectedProject && dialog.open) dialog.close()
-  }, [selectedProject])
-
-  const moveSelection = (direction: -1 | 1) => {
-    if (selectedIndex === null) return
-    setSelectedIndex((selectedIndex + direction + projects.length) % projects.length)
-  }
-
-  const closeDialog = () => setSelectedIndex(null)
-  const handleDialogClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget) closeDialog()
-  }
-  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === 'ArrowLeft') moveSelection(-1)
-    if (event.key === 'ArrowRight') moveSelection(1)
-  }
 
   return (
     <main className="content-page">
       <header className="page-hero">
         <span className="eyebrow">SELECTED WORK</span>
         <h1>Our projects</h1>
-        <p>Design concepts and visual references from the supplied images. These are inspiration references, not a record of completed Sreevan projects.</p>
+        <p>Click any project below to open the interactive 3D walkthrough with full service details and direct enquiry.</p>
       </header>
       <section className="section projects-section" aria-label="Project gallery">
         <div className="projects-toolbar">
@@ -61,9 +53,21 @@ export default function ProjectsPage() {
             {filteredProjects.map(project => {
               const index = projects.indexOf(project)
               return (
-                <motion.button className="project-card" key={project.title} onClick={() => setSelectedIndex(index)} aria-label={`View ${project.title}, ${project.category}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay: (index % 3) * 0.07 }}>
+                <motion.button
+                  className="project-card"
+                  key={project.title}
+                  onClick={() => setSelectedIndex(index)}
+                  aria-label={`Open 3D walkthrough for ${project.title}, ${project.category}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: (index % 3) * 0.07 }}
+                >
                   <img src={project.image} alt={project.alt} loading="lazy" />
                   <span className="project-card-shade" />
+                  <span className="detail-card-play-badge" style={{ top: 14, right: 14, bottom: 'auto' }} aria-hidden="true">
+                    <Play size={12} /> 3D Demo
+                  </span>
                   <span className="project-card-meta"><span>{project.category}</span><ArrowRight size={17} aria-hidden="true" /></span>
                   <span className="project-card-title">{project.title}</span>
                 </motion.button>
@@ -72,33 +76,7 @@ export default function ProjectsPage() {
           </div>
         ) : <p className="project-empty" role="status">No project references match your search.</p>}
       </section>
-      <dialog
-        className="project-dialog"
-        ref={dialogRef}
-        aria-label={selectedProject ? `${selectedProject.title} project reference` : 'Project reference'}
-        onCancel={closeDialog}
-        onClose={closeDialog}
-        onClick={handleDialogClick}
-        onKeyDown={handleDialogKeyDown}
-      >
-        {selectedProject && (
-          <div className="project-dialog-content">
-            <img className="project-dialog-image" src={selectedProject.image} alt={selectedProject.alt} />
-            <div className="project-dialog-info">
-              <button className="icon-button project-dialog-close" onClick={closeDialog} aria-label="Close project preview"><X size={20} /></button>
-              <span className="eyebrow">{selectedProject.category} · DESIGN REFERENCE</span>
-              <h2>{selectedProject.title}</h2>
-              <p>{selectedProject.description}</p>
-              <p className="project-reference-note">Reference imagery only; this does not indicate a completed company project.</p>
-              <div className="project-dialog-actions">
-                <button className="icon-button" onClick={() => moveSelection(-1)} aria-label="Previous project"><ChevronLeft size={20} /></button>
-                <button className="icon-button" onClick={() => moveSelection(1)} aria-label="Next project"><ChevronRight size={20} /></button>
-                <Link className="button primary" to={`/quote?service=${encodeURIComponent(selectedProject.category)}`} onClick={closeDialog}>Enquire about a similar project <ArrowRight size={16} /></Link>
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
+      <WalkthroughModal items={walkthroughItems} selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
     </main>
   )
 }

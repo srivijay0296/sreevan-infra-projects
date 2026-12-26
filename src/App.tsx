@@ -5,6 +5,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, MapPin, Menu, Me
 import sreevanLogo from './assets/sreevan-logo.webp'
 import ProjectsPage from './components/ProjectsPage'
 import ServicesPage from './components/ServicesPage'
+import WalkthroughModal, { type WalkthroughItem } from './components/WalkthroughModal'
 import { SiteSettingsButton } from './components/SitePreferences'
 import { SitePreferencesProvider } from './context/SitePreferencesContext'
 import { siteConfig } from './config/siteConfig'
@@ -515,9 +516,40 @@ function ConstructionShowcase() {
   )
 }
 
+const homeShowcaseItems: WalkthroughItem[] = [
+  {
+    title: 'Comfort, with a considered point of view.',
+    eyebrow: '01 / LIVING ROOM',
+    image: '/images/interior-slat-living-room.jpg',
+    alt: 'Modern living room with vertical wooden slat partition and stone accent wall',
+    summary: 'Complete living room transformation with vertical wooden slat partitions, stone accent cladding, designer painting and layered warm lighting.',
+    highlights: ['Timber slat feature divider', 'Natural stone cladding', 'Custom wall painting & texture', 'Layered ambient lighting'],
+    serviceName: 'Interior Design',
+  },
+  {
+    title: 'Beautifully planned for the way you cook.',
+    eyebrow: '02 / MODULAR KITCHEN & CEILING',
+    image: '/images/modular-kitchen-gloss.jpg',
+    alt: 'Glossy modular kitchen with black Gola profiles and linear LED false ceiling',
+    summary: 'High-gloss UPVC and plywood modular kitchen with black Gola profiles, quartz countertop, backlit shelves and linear LED profile false ceiling.',
+    highlights: ['UPVC & plywood cabinetry', 'Linear LED false ceiling', 'Quartz countertop & chimney', 'Soft-close hardware'],
+    serviceName: 'Modular Kitchen',
+  },
+  {
+    title: 'Warm textures and lighting built around you.',
+    eyebrow: '03 / INTERIOR FINISHES',
+    image: '/images/interior-wood-cove-living.jpg',
+    alt: 'Warm living room featuring timber cove ceiling lighting and wooden blinds',
+    summary: 'Coordinated ceiling, carpentry, wall painting and flooring finishes tailored to create a calm, timeless interior atmosphere.',
+    highlights: ['Wood cove false ceiling', 'Accent wall painting', 'Custom plywood shelving', 'Wooden blinds & flooring'],
+    serviceName: 'False Ceiling',
+  },
+]
+
 function Home() {
   const { preferences } = useSitePreferences()
   const reduceMotion = preferences.motion === 'reduced'
+  const [showcaseIndex, setShowcaseIndex] = useState<number | null>(null)
 
   return (
     <main>
@@ -558,20 +590,29 @@ function Home() {
           <h2 id="showcase-title">Spaces made to<br />feel like <em>home.</em></h2>
         </div>
         <div className="showcase-grid">
-          <article className="showcase-card">
-            <img src="/images/interior-slat-living-room.jpg" alt="Modern living room with vertical wooden slat partition and stone accent wall" loading="lazy" />
-            <div className="showcase-copy"><span>01 / LIVING ROOM</span><h3>Comfort, with a considered point of view.</h3></div>
-          </article>
-          <article className="showcase-card">
-            <img src="/images/modular-kitchen-gloss.jpg" alt="Glossy modular kitchen with black Gola profiles and linear LED false ceiling" loading="lazy" />
-            <div className="showcase-copy"><span>02 / MODULAR KITCHEN & CEILING</span><h3>Beautifully planned for the way you cook.</h3></div>
-          </article>
-          <article className="showcase-card">
-            <img src="/images/interior-wood-cove-living.jpg" alt="Warm living room featuring timber cove ceiling lighting and wooden blinds" loading="lazy" />
-            <div className="showcase-copy"><span>03 / INTERIOR FINISHES</span><h3>Warm textures and lighting built around you.</h3></div>
-          </article>
+          {homeShowcaseItems.map((item, index) => (
+            <button
+              type="button"
+              className="showcase-card showcase-card-btn"
+              key={item.eyebrow}
+              onClick={() => setShowcaseIndex(index)}
+              aria-label={`Open 3D walkthrough for ${item.eyebrow}`}
+            >
+              <div className="showcase-media">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+                <span className="detail-card-play-badge" aria-hidden="true">
+                  <Play size={13} /> 3D Demo
+                </span>
+              </div>
+              <div className="showcase-copy">
+                <span>{item.eyebrow}</span>
+                <h3>{item.title}</h3>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
+      <WalkthroughModal items={homeShowcaseItems} selectedIndex={showcaseIndex} onSelect={setShowcaseIndex} />
       <ClientsSection />
       <ConstructionShowcase />
       <section className="cta-section section"><div><span className="eyebrow">YOUR VISION, VISUALIZED</span><h2>See it before<br />we build it.</h2></div><Link className="button primary" to="/design-studio">Open Design Studio <ArrowRight size={18} /></Link></section>
@@ -694,48 +735,21 @@ const aboutImages: DetailCardImage[] = [
 
 function SectionPage({ title, eyebrow, intro, cards, images, showClients = false }: { title: string; eyebrow: string; intro: string; cards: string[]; images?: DetailCardImage[]; showClients?: boolean }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const [isPlaying, setIsPlaying] = useState(true)
-  const { preferences } = useSitePreferences()
-  const reduceMotion = preferences.motion === 'reduced'
-  const hasSlides = Boolean(images && images.length > 0)
-  const activeImage = selectedIndex !== null && images ? images[selectedIndex] : null
-  const activeCardTitle = selectedIndex !== null ? cards[selectedIndex] : ''
-
-  useEffect(() => {
-    if (selectedIndex === null || !hasSlides || !isPlaying || reduceMotion || !images) return
-    const timer = window.setInterval(() => {
-      setSelectedIndex(current => (current === null ? null : (current + 1) % images.length))
-    }, 5200)
-    return () => window.clearInterval(timer)
-  }, [selectedIndex, hasSlides, isPlaying, reduceMotion, images])
-
-  useEffect(() => {
-    if (selectedIndex === null) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedIndex(null)
-      if (!images) return
-      if (event.key === 'ArrowRight') setSelectedIndex(current => (current === null ? null : (current + 1) % images.length))
-      if (event.key === 'ArrowLeft') setSelectedIndex(current => (current === null ? null : (current - 1 + images.length) % images.length))
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedIndex, images])
+  const walkthroughItems: WalkthroughItem[] = (images ?? []).map((img, i) => ({
+    title: cards[i] ?? title,
+    eyebrow: `${eyebrow} · 0${i + 1}`,
+    image: img.src,
+    alt: img.alt,
+    summary: img.summary ?? intro,
+    highlights: img.highlights,
+    videoUrl: img.videoUrl,
+    serviceName: cards[i] ?? title,
+  }))
 
   const openCard = (index: number) => {
     if (!images?.[index]) return
     setSelectedIndex(index)
-    setIsPlaying(true)
   }
-
-  const moveSlide = (direction: -1 | 1) => {
-    if (!images || selectedIndex === null) return
-    setSelectedIndex((selectedIndex + direction + images.length) % images.length)
-  }
-
-  const whatsappNumber = siteConfig.contact.whatsappNumber.replace(/\D/g, '')
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I would like to enquire about ${activeCardTitle} (${title}).`)}`
-    : ''
 
   return (
     <main className="content-page">
@@ -770,113 +784,9 @@ function SectionPage({ title, eyebrow, intro, cards, images, showClients = false
         })}
       </section>
       {showClients && <ClientsSection />}
-
-      <AnimatePresence>
-        {selectedIndex !== null && activeImage && images && (
-          <motion.div
-            className="walkthrough-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${activeCardTitle} 3D walkthrough`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.28 }}
-            onClick={event => { if (event.target === event.currentTarget) setSelectedIndex(null) }}
-          >
-            <motion.div
-              className="walkthrough-modal"
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.92, rotateX: 8, y: 24 }}
-              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94, rotateX: -5, y: 18 }}
-              transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <button type="button" className="icon-button walkthrough-close" onClick={() => setSelectedIndex(null)} aria-label="Close walkthrough">
-                <X size={20} />
-              </button>
-
-              <div className="walkthrough-stage">
-                {activeImage.videoUrl ? (
-                  <video className="walkthrough-video" src={activeImage.videoUrl} controls autoPlay muted loop playsInline />
-                ) : (
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={activeImage.src}
-                      className={reduceMotion || !isPlaying ? 'walkthrough-image' : 'walkthrough-image walkthrough-motion-3d'}
-                      src={activeImage.src}
-                      alt={activeImage.alt}
-                      initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reduceMotion ? undefined : { opacity: 0 }}
-                      transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}
-                    />
-                  </AnimatePresence>
-                )}
-                <div className="walkthrough-stage-overlay" aria-hidden="true" />
-                <div className="walkthrough-stage-top">
-                  <span className="walkthrough-live-pill">
-                    <i /> {isPlaying && !reduceMotion ? '3D WALKTHROUGH PLAYING' : '3D WALKTHROUGH PAUSED'}
-                  </span>
-                  <span className="walkthrough-counter">
-                    {String(selectedIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
-                  </span>
-                </div>
-                <div className="walkthrough-stage-controls">
-                  <button type="button" className="icon-button" onClick={() => moveSlide(-1)} aria-label="Previous setup"><ChevronLeft size={18} /></button>
-                  <button type="button" className="icon-button" onClick={() => setIsPlaying(value => !value)} aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}>
-                    {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-                  </button>
-                  <button type="button" className="icon-button" onClick={() => moveSlide(1)} aria-label="Next setup"><ChevronRight size={18} /></button>
-                </div>
-                <div className="walkthrough-progress" aria-hidden="true">
-                  <motion.span
-                    key={`${selectedIndex}-${isPlaying}-${reduceMotion}`}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: isPlaying && !reduceMotion ? 1 : 0 }}
-                    transition={{ duration: isPlaying && !reduceMotion ? 5.2 : 0, ease: 'linear' }}
-                  />
-                </div>
-              </div>
-
-              <div className="walkthrough-info">
-                <span className="eyebrow">{eyebrow} · 0{selectedIndex + 1}</span>
-                <h2>{activeCardTitle}</h2>
-                <p className="walkthrough-summary">{activeImage.summary ?? intro}</p>
-                {activeImage.highlights && activeImage.highlights.length > 0 && (
-                  <ul className="walkthrough-highlights">
-                    {activeImage.highlights.map(item => (
-                      <li key={item}><span>✦</span> {item}</li>
-                    ))}
-                  </ul>
-                )}
-                <div className="walkthrough-thumbs" aria-label="Switch setup">
-                  {images.map((item, index) => (
-                    <button
-                      key={`${item.src}-${index}`}
-                      type="button"
-                      className={selectedIndex === index ? 'active' : ''}
-                      onClick={() => setSelectedIndex(index)}
-                      aria-label={`View ${cards[index]}`}
-                    >
-                      <img src={item.src} alt="" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
-                <div className="walkthrough-cta">
-                  <Link className="button primary" to={`/quote?service=${encodeURIComponent(activeCardTitle)}`} onClick={() => setSelectedIndex(null)}>
-                    Request quote <ArrowRight size={16} />
-                  </Link>
-                  {whatsappUrl && (
-                    <a className="button ghost" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle size={16} /> WhatsApp
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {walkthroughItems.length > 0 && (
+        <WalkthroughModal items={walkthroughItems} selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
+      )}
     </main>
   )
 }
