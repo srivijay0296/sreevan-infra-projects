@@ -67,6 +67,8 @@ const studioPhotos: Record<RoomType, StudioPhoto[]> = {
     { title: 'Modular island kitchen', image: '/images/modular-kitchen.webp', alt: 'Modular kitchen with island counter and integrated storage', roomType: 'Kitchen' },
   ],
   Office: [
+    { title: 'Modern wood & black cafe', image: '/images/cafe-modern-wood.jpg', alt: 'Modern cafe interior with wood counters and black track lighting', roomType: 'Office' },
+    { title: 'Double-height mezzanine cafe', image: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone wall and steel staircase', roomType: 'Office' },
     { title: 'Executive office lounge', image: '/images/office-interior.webp', alt: 'Contemporary office foyer with lounge seating', roomType: 'Office' },
     { title: 'Commercial interior finish', image: '/images/commercial-interior.webp', alt: 'Spacious commercial interior with layered ceiling lighting', roomType: 'Office' },
   ],
@@ -360,6 +362,20 @@ const designSlides = [
     alt: 'Glossy taupe modular kitchen with black Gola profiles and LED profile false ceiling',
   },
   {
+    title: 'Double-height mezzanine cafe',
+    tag: 'CAFE SETUPS & FABRICATION',
+    description: 'Turnkey cafe combining MS/SS mezzanine structure, stone feature wall, timber counter and halo globe chandeliers.',
+    image: '/images/cafe-mezzanine-hall.jpg',
+    alt: 'Double-height cafe interior with stone feature wall and black steel mezzanine staircase',
+  },
+  {
+    title: 'Modern wood & black cafe',
+    tag: 'CAFE SETUPS',
+    description: 'Custom coffee counter, light oak seating, black track lights and warm backlit display shelving.',
+    image: '/images/cafe-modern-wood.jpg',
+    alt: 'Modern wood and black cafe interior with geometric pendant lighting',
+  },
+  {
     title: 'Open-plan living & staircase',
     tag: 'LIVING & DINING',
     description: 'Bright open-plan living space with floating timber staircase, glass balustrade and warm recessed lighting.',
@@ -641,8 +657,17 @@ const interiorDesignImages: DetailCardImage[] = [
   { src: '/images/interior-wood-cove-living.jpg', alt: 'Warm residential living room with wood cove ceiling and Venetian blinds' },
   { src: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles and LED false ceiling' },
   { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Duplex living room with floating wood staircase and TV console' },
-  { src: '/images/interior-blue-cove-lounge.jpg', alt: 'Contemporary cafe and lounge interior with cool blue cove lighting' },
+  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern turnkey cafe interior with custom wood counter and seating' },
   { src: '/images/interior-open-plan-living.jpg', alt: 'Bright open-plan living space with neutral palette and chandelier' },
+]
+
+const cafeSetupImages: DetailCardImage[] = [
+  { src: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone feature wall and black steel mezzanine staircase' },
+  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern wood and black coffee shop interior with geometric pendant lighting' },
+  { src: '/images/cafe-olive-counter.jpg', alt: 'Cafe interior with olive accent wall and glossy black tiled espresso counter' },
+  { src: '/images/cafe-industrial-espresso.jpg', alt: 'Industrial cafe with dark matte ceiling and curved mosaic coffee bar' },
+  { src: '/images/cafe-green-wall.jpg', alt: 'Cafe interior featuring artificial green wall and slatted wood false ceiling' },
+  { src: '/images/cafe-cozy-boutique.jpg', alt: 'Compact cozy cafe setup with tufted teal bench seating and pastry showcase' },
 ]
 
 const fabricationImages: DetailCardImage[] = [
@@ -742,7 +767,7 @@ function Footer() {
           <Link to="/interior-design">UPVC, Plywood & False Ceiling</Link>
           <Link to="/painting-studio">Interior & Exterior Painting</Link>
           <Link to="/fabrication">MS & SS Fabrication</Link>
-          <Link to="/services">Cafe Setups & All Services</Link>
+          <Link to="/cafe-setups">Cafe Setups</Link>
           <Link to="/design-studio">Painting Visualization Studio</Link>
         </div>
         <div className="footer-cta">
@@ -773,6 +798,7 @@ function PageMetadata() {
       '/exterior-painting': 'Exterior Painting',
       '/office-interior': 'Office Interior',
       '/fabrication': 'Fabrication',
+      '/cafe-setups': 'Cafe Setups',
       '/contact': 'Contact',
       '/quote': 'Request a Quote',
     }
@@ -843,6 +869,7 @@ function AppContent() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/interior-design" element={<SectionPage title="Interior Design" eyebrow="UPVC, PLYWOOD & FALSE CEILING" intro="Thoughtful interiors, false ceilings, UPVC & plywood works and cafe setups shaped around how you live and work." cards={['Living room', 'Bedroom', 'Modular kitchen (UPVC & Plywood)', 'False ceiling & lighting', 'Cafe setups', 'Commercial interiors']} images={interiorDesignImages} />} />
           <Route path="/fabrication" element={<SectionPage title="Fabrication (MS & SS)" eyebrow="CUSTOM MS & SS METALWORK" intro="Precision MS and SS fabrication for gates, railings, stairs, cafe structures and architectural metalwork." cards={['MS & SS steel gates', 'Decorative gates', 'SS & MS railings', 'Staircases', 'PEB & steel structures', 'Roofing & cafe frames']} images={fabricationImages} />} />
+          <Route path="/cafe-setups" element={<SectionPage title="Cafe Setups" eyebrow="TURNKEY CAFE INTERIORS" intro="Complete cafe setups combining counters, seating, lighting, false ceilings, painting and custom MS/SS fabrication." cards={['Mezzanine & large cafes', 'Modern coffee bars', 'Espresso & tea counters', 'Industrial cafe themes', 'Green wall & ceiling setups', 'Compact boutique cafes']} images={cafeSetupImages} />} />
           <Route path="/about" element={<SectionPage title="About Sreevan" eyebrow="OUR STUDIO" intro="We combine practical construction expertise with modern visual planning." cards={['Design-led planning', 'Premium materials', 'Precision execution', 'Clear communication']} images={aboutImages} showClients />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/contact" element={<QuotePage />} />

@@ -3,6 +3,7 @@ export const projectCategories = [
   'Bedroom',
   'Kitchen',
   'Office',
+  'Cafe Setups',
   'Workshop',
   'Factory',
   'Exterior Painting',
@@ -22,6 +23,12 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  { title: 'Double-height mezzanine cafe', category: 'Cafe Setups', image: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone feature wall, black steel mezzanine staircase and globe ring lighting', description: 'Turnkey large-format cafe combining MS/SS structural mezzanine framing, custom timber counter, stone wall and architectural globe chandeliers.' },
+  { title: 'Modern wood & black cafe', category: 'Cafe Setups', image: '/images/cafe-modern-wood.jpg', alt: 'Contemporary coffee shop interior with light oak seating, black track lights and geometric pendants', description: 'Clean cafe layout featuring custom wood bar counter, geometric pendant lighting, black metal frames and warm backlit shelving.' },
+  { title: 'Olive & tiled espresso cafe', category: 'Cafe Setups', image: '/images/cafe-olive-counter.jpg', alt: 'Cafe interior with olive-green accent wall, glossy black tiled coffee counter and wood dining tables', description: 'Warm neighbourhood cafe pairing matte olive wall painting, subway-tiled espresso bar, chalkboard menu wall and industrial seating.' },
+  { title: 'Industrial espresso bar', category: 'Cafe Setups', image: '/images/cafe-industrial-espresso.jpg', alt: 'Minimal industrial cafe with dark matte ceiling, curved tiled counter and warm wall sconces', description: 'Refined espresso cafe setup with dark acoustic ceiling, curved mosaic counter, warm display shelving and patterned brick flooring.' },
+  { title: 'Green wall counter cafe', category: 'Cafe Setups', image: '/images/cafe-green-wall.jpg', alt: 'Cafe setup featuring artificial green feature wall, timber slat ceiling and backlit black menu soffit', description: 'Lively cafe concept combining biophilic green wall paneling, slatted wood false ceiling and integrated menu signage counter.' },
+  { title: 'Boutique small cafe setup', category: 'Cafe Setups', image: '/images/cafe-cozy-boutique.jpg', alt: 'Cozy compact cafe with tufted teal bench seating, pastry showcase and warm pendant lights', description: 'Compact turnkey cafe setup designed to maximise seating with built-in bench storage, display counter and warm pendant lighting.' },
   { title: 'Glossy modular kitchen & LED ceiling', category: 'Kitchen', image: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles, quartz countertop and LED profile false ceiling', description: 'Completed U-shaped modular kitchen with high-gloss finish, black profile handles, illuminated open shelving, quartz countertop and linear LED false ceiling.' },
   { title: 'White & gold two-storey villa', category: 'Exterior Painting', image: '/images/exterior-gold-white-villa.jpg', alt: 'Two-storey modern villa elevation painted in white and warm gold-beige', description: 'Exterior elevation concept pairing crisp white walls, warm gold-beige accents, stone cladding and landscaped frontage.' },
   { title: 'House renovation before & after (white)', category: 'Exterior Painting', image: '/images/exterior-before-after-white.jpg', alt: 'Before and after exterior painting and renovation of a white modern house', description: 'Complete exterior transformation from an older weathered facade to a bright modern white finish with wood accents.' },
