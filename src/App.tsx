@@ -30,7 +30,7 @@ function Header() {
   return (
     <header className={scrolled ? 'header scrolled' : 'header'}>
       <Link to="/" className="brand" aria-label="Sreevan Infra Projects home">
-        <img className="brand-logo" src={sreevanLogo} alt="Sreevan Infra Projects" />
+        <img className="brand-logo" src={sreevanLogo} alt="Sreevan Infra Projects" width="200" height="62" decoding="async" />
       </Link>
       <motion.nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation" initial={false} animate={open ? { opacity: 1, y: 0 } : undefined}>
         {navItems.map(([label, path]) => <Link key={path} to={path} className={location.pathname === path ? 'active' : ''} onClick={() => setMenu({ path: location.pathname, open: false })}>{label}</Link>)}
@@ -554,13 +554,13 @@ function Home() {
   return (
     <main>
       <section className="hero-section">
-        {siteConfig.hero.video && <video className="hero-video" autoPlay={preferences.motion !== 'reduced'} muted loop playsInline poster={preferences.heroImage} aria-hidden="true"><source src={siteConfig.hero.video} type="video/mp4" /></video>}
-        <img className="hero-image" src={preferences.heroImage} alt="" fetchPriority="high" />
+        {siteConfig.hero.video && <video className="hero-video" autoPlay={!reduceMotion} muted loop playsInline poster={preferences.heroImage} aria-hidden="true"><source src={siteConfig.hero.video} type="video/mp4" /></video>}
+        <img className="hero-image" src={preferences.heroImage} alt="" width="1280" height="822" fetchPriority="high" decoding="sync" />
         <div className="hero-overlay" />
-        <motion.div className="hero-content" initial={reduceMotion ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 1 }}>
+        <div className={reduceMotion ? 'hero-content' : 'hero-content hero-content-animate'}>
           <span className="eyebrow">{siteConfig.name}</span><h1>{siteConfig.hero.title}</h1><h2>{siteConfig.hero.subtitle}</h2><p>{siteConfig.hero.description}</p>
           <div className="hero-actions"><Link className="button primary" to="/projects">Explore Projects <ArrowRight size={18} /></Link><Link className="button ghost" to="/services">Our Services</Link><Link className="button text-button" to="/quote">Book Consultation</Link></div>
-        </motion.div>
+        </div>
         <div className="hero-side"><span>01</span><i /><span>EXPERIENCE THE FUTURE</span></div>
         <a className="scroll-cue" href="#intro"><span /> Scroll to explore</a>
       </section>
@@ -844,7 +844,7 @@ function Footer() {
       <div className="footer-main section">
         <div className="footer-about">
           <Link to="/" className="footer-brand" aria-label="Sreevan Infra Projects home">
-            <img src={sreevanLogo} alt="Sreevan Infra Projects" />
+            <img src={sreevanLogo} alt="Sreevan Infra Projects" width="220" height="64" loading="lazy" decoding="async" />
           </Link>
           <p>Interior design, painting and fabrication—thoughtfully planned and crafted for your space.</p>
           <div className="footer-contact">

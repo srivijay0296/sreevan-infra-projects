@@ -1,0 +1,19 @@
+# Sreevan Infra Projects
+
+> Construction, interior design, painting, false ceiling, UPVC & plywood works, cafe setups, and MS & SS fabrication in Krishnagiri and Salem, Tamil Nadu.
+
+## Contact
+- Phone: +91 86680 24887
+- Email: srisrinath172@gmail.com
+- Address: Near Meenakshi Mahal, Salem Bypass, Krishnagiri, Tamil Nadu
+
+## Pages
+- [Home](/): Overview of Sreevan Infra Projects, services, real design reel, and clients.
+- [About](/about): Company overview, execution approach, and client portfolio.
+- [Services](/services): Full list of 16 construction, interior, painting, ceiling, cafe, and fabrication services.
+- [Interior Design](/interior-design): Living room, bedroom, UPVC & plywood modular kitchen, false ceiling, cafe setups, and commercial interiors.
+- [Cafe Setups](/cafe-setups): Turnkey cafe interiors with interactive 3D walkthrough previews.
+- [Fabrication (MS & SS)](/fabrication): Custom MS & SS gates, railings, staircases, PEB structures, and frames.
+- [Projects](/projects): Filterable project gallery with interactive 3D walkthrough previews.
+- [Painting Visualization Studio](/painting-studio): Interactive wall colour preview with before/after split view.
+- [Get a Quote](/quote): Direct WhatsApp enquiry and quotation form.

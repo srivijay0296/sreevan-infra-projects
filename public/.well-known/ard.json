@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "name": "Sreevan Infra Projects",
+  "description": "Construction, interior design, false ceiling, UPVC & plywood works, painting, cafe setups, and MS & SS fabrication services in Krishnagiri and Salem, Tamil Nadu.",
+  "url": "/",
+  "contact": {
+    "phone": "+91 86680 24887",
+    "email": "srisrinath172@gmail.com",
+    "address": "Near Meenakshi Mahal, Salem Bypass, Krishnagiri, Tamil Nadu"
+  },
+  "resources": [
+    { "name": "Services", "url": "/services", "description": "Full catalog of residential, commercial, interior, painting, cafe, and fabrication services." },
+    { "name": "Cafe Setups", "url": "/cafe-setups", "description": "Turnkey cafe setup gallery with interactive 3D walkthroughs." },
+    { "name": "Projects", "url": "/projects", "description": "Filterable project gallery across interior, exterior, cafe, kitchen, and fabrication." },
+    { "name": "Painting Studio", "url": "/painting-studio", "description": "Interactive paint colour visualization with before/after comparison." },
+    { "name": "Get a Quote", "url": "/quote", "description": "Project quotation request form and direct contact details." }
+  ]
+}
