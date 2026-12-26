@@ -22,6 +22,7 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  { title: 'Glossy modular kitchen & LED ceiling', category: 'Kitchen', image: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles, quartz countertop and LED profile false ceiling', description: 'Completed U-shaped modular kitchen with high-gloss finish, black profile handles, illuminated open shelving, quartz countertop and linear LED false ceiling.' },
   { title: 'White & gold two-storey villa', category: 'Exterior Painting', image: '/images/exterior-gold-white-villa.jpg', alt: 'Two-storey modern villa elevation painted in white and warm gold-beige', description: 'Exterior elevation concept pairing crisp white walls, warm gold-beige accents, stone cladding and landscaped frontage.' },
   { title: 'House renovation before & after (white)', category: 'Exterior Painting', image: '/images/exterior-before-after-white.jpg', alt: 'Before and after exterior painting and renovation of a white modern house', description: 'Complete exterior transformation from an older weathered facade to a bright modern white finish with wood accents.' },
   { title: 'Two-storey makeover before & after', category: 'Exterior Painting', image: '/images/exterior-before-after-beige.jpg', alt: 'Before and after exterior repainting of a two-storey beige and white house', description: 'Before-and-after repainting reference featuring warm taupe bands, crisp white walls and updated balcony finishes.' },

@@ -62,6 +62,7 @@ const studioPhotos: Record<RoomType, StudioPhoto[]> = {
     { title: 'Warm wood cove finish', image: '/images/interior-wood-cove-living.jpg', alt: 'Warm wood ceiling and neutral wall finish reference', roomType: 'Bedroom' },
   ],
   Kitchen: [
+    { title: 'Glossy modular kitchen & LED ceiling', image: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles and LED profile false ceiling', roomType: 'Kitchen' },
     { title: 'Apartment living & kitchen', image: '/images/interior-apartment-kitchen.jpg', alt: 'Contemporary open-plan apartment living room and modular kitchen', roomType: 'Kitchen' },
     { title: 'Modular island kitchen', image: '/images/modular-kitchen.webp', alt: 'Modular kitchen with island counter and integrated storage', roomType: 'Kitchen' },
   ],
@@ -352,6 +353,13 @@ function PanelSection({ title, children }: { title: string; children: React.Reac
 
 const designSlides = [
   {
+    title: 'Glossy modular kitchen & LED ceiling',
+    tag: 'UPVC, PLYWOOD & FALSE CEILING',
+    description: 'High-gloss modular kitchen with black Gola profiles, quartz countertop, illuminated shelving and linear LED false ceiling.',
+    image: '/images/modular-kitchen-gloss.jpg',
+    alt: 'Glossy taupe modular kitchen with black Gola profiles and LED profile false ceiling',
+  },
+  {
     title: 'Open-plan living & staircase',
     tag: 'LIVING & DINING',
     description: 'Bright open-plan living space with floating timber staircase, glass balustrade and warm recessed lighting.',
@@ -511,9 +519,9 @@ function Home() {
       <section className="intro section" id="intro"><div><span className="eyebrow">DESIGN. BUILD. TRANSFORM.</span><h2>Spaces that feel<br />entirely <em>yours.</em></h2></div><p>From concept to completion, we bring architecture, colour, craftsmanship and technology together in one considered experience.</p></section>
       <section className="services-grid section">
         {[
-          { number: '01', title: 'Interior Design', text: 'Complete homes, refined living spaces and intelligent modular interiors.', link: '/interior-design', image: '/images/interior-slat-living-room.jpg', alt: 'Modern living room interior with wooden slat partition', icon: '✦' },
-          { number: '02', title: 'Painting', text: 'Premium finishes and exact colour visualization for every surface.', link: '/painting-studio', image: '/images/exterior-gold-white-villa.jpg', alt: 'White and gold modern villa exterior painting', icon: '◒' },
-          { number: '03', title: 'Fabrication', text: 'Custom steel, gates, railings and structural metalwork crafted precisely.', link: '/fabrication', image: '/images/fabrication-workshop.webp', alt: 'Industrial fabrication workshop machinery', icon: '◇' },
+          { number: '01', title: 'Interior & False Ceiling', text: 'UPVC & plywood works, modular kitchens, false ceilings and complete cafe setups.', link: '/interior-design', image: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy modular kitchen with linear LED profile false ceiling', icon: '✦' },
+          { number: '02', title: 'Painting', text: 'Premium interior & exterior finishes with exact colour visualization for every surface.', link: '/painting-studio', image: '/images/exterior-gold-white-villa.jpg', alt: 'White and gold modern villa exterior painting', icon: '◒' },
+          { number: '03', title: 'Fabrication (MS & SS)', text: 'Custom MS and SS works including gates, railings, staircases and PEB structures.', link: '/fabrication', image: '/images/fabrication-workshop.webp', alt: 'Industrial MS and SS fabrication workshop machinery', icon: '◇' },
         ].map(service => (
           <Link className="service-card service-card-photo" key={service.title} to={service.link}>
             <img className="service-card-bg" src={service.image} alt={service.alt} loading="lazy" />
@@ -539,8 +547,8 @@ function Home() {
             <div className="showcase-copy"><span>01 / LIVING ROOM</span><h3>Comfort, with a considered point of view.</h3></div>
           </article>
           <article className="showcase-card">
-            <img src="/images/interior-apartment-kitchen.jpg" alt="Contemporary open-plan living room and modular kitchen with recessed lighting" loading="lazy" />
-            <div className="showcase-copy"><span>02 / MODULAR KITCHEN</span><h3>Beautifully planned for the way you cook.</h3></div>
+            <img src="/images/modular-kitchen-gloss.jpg" alt="Glossy modular kitchen with black Gola profiles and linear LED false ceiling" loading="lazy" />
+            <div className="showcase-copy"><span>02 / MODULAR KITCHEN & CEILING</span><h3>Beautifully planned for the way you cook.</h3></div>
           </article>
           <article className="showcase-card">
             <img src="/images/interior-wood-cove-living.jpg" alt="Warm living room featuring timber cove ceiling lighting and wooden blinds" loading="lazy" />
@@ -631,9 +639,9 @@ type DetailCardImage = { src: string; alt: string }
 const interiorDesignImages: DetailCardImage[] = [
   { src: '/images/interior-slat-living-room.jpg', alt: 'Modern living room with vertical wooden slat divider and stone wall' },
   { src: '/images/interior-wood-cove-living.jpg', alt: 'Warm residential living room with wood cove ceiling and Venetian blinds' },
-  { src: '/images/interior-apartment-kitchen.jpg', alt: 'Open-plan apartment living room and modular kitchen' },
+  { src: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles and LED false ceiling' },
   { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Duplex living room with floating wood staircase and TV console' },
-  { src: '/images/interior-blue-cove-lounge.jpg', alt: 'Contemporary lounge with cool blue cove ceiling lighting' },
+  { src: '/images/interior-blue-cove-lounge.jpg', alt: 'Contemporary cafe and lounge interior with cool blue cove lighting' },
   { src: '/images/interior-open-plan-living.jpg', alt: 'Bright open-plan living space with neutral palette and chandelier' },
 ]
 
@@ -666,7 +674,7 @@ function SectionPage({ title, eyebrow, intro, cards, images, showClients = false
 function EnquiryForm() {
   const [searchParams] = useSearchParams()
   const requestedService = searchParams.get('service')
-  const availableServices = ['Residential Construction', 'Commercial Construction', 'Interior Design', 'Exterior Design', 'Interior Painting', 'Exterior Painting', 'Modular Kitchen', 'False Ceiling', 'Flooring', 'Renovation', 'Office Interior', 'Factory Construction', 'Workshop Fabrication', 'Architectural Visualization', 'Fabrication']
+  const availableServices = ['False Ceiling', 'Fabrication (MS & SS Works)', 'Painting', 'Interior UPVC & Plywood Works', 'Cafe Setups', 'Residential Construction', 'Commercial Construction', 'Interior Design', 'Exterior Design', 'Interior Painting', 'Exterior Painting', 'Modular Kitchen', 'Flooring', 'Renovation', 'Office Interior', 'Factory Construction', 'Workshop Fabrication (MS & SS Works)', 'Architectural Visualization', 'Fabrication']
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -731,10 +739,11 @@ function Footer() {
         </nav>
         <div className="footer-services">
           <h2>Our services</h2>
-          <Link to="/interior-design">Interior Design</Link>
-          <Link to="/painting-studio">Painting</Link>
-          <Link to="/fabrication">Fabrication</Link>
-          <Link to="/design-studio">3D Design Studio</Link>
+          <Link to="/interior-design">UPVC, Plywood & False Ceiling</Link>
+          <Link to="/painting-studio">Interior & Exterior Painting</Link>
+          <Link to="/fabrication">MS & SS Fabrication</Link>
+          <Link to="/services">Cafe Setups & All Services</Link>
+          <Link to="/design-studio">Painting Visualization Studio</Link>
         </div>
         <div className="footer-cta">
           <span className="eyebrow">HAVE A PROJECT IN MIND?</span>
@@ -832,8 +841,8 @@ function AppContent() {
           <Route path="/exterior-painting" element={<StudioPage title="Exterior Painting Studio" exterior />} />
           <Route path="/office-interior" element={<StudioPage title="Office Interior Studio" office />} />
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/interior-design" element={<SectionPage title="Interior Design" eyebrow="INTERIOR DESIGN" intro="Thoughtful interiors shaped around the way you live and work." cards={['Living room', 'Bedroom', 'Modular kitchen', 'Bathroom', 'Office interiors', 'Commercial interiors']} images={interiorDesignImages} />} />
-          <Route path="/fabrication" element={<SectionPage title="Fabrication" eyebrow="CUSTOM METALWORK" intro="Precision fabrication for gates, railings, stairs and architectural structures." cards={['Modern steel gates', 'Decorative gates', 'Metal railings', 'Staircases', 'Steel structures', 'Roofing & frames']} images={fabricationImages} />} />
+          <Route path="/interior-design" element={<SectionPage title="Interior Design" eyebrow="UPVC, PLYWOOD & FALSE CEILING" intro="Thoughtful interiors, false ceilings, UPVC & plywood works and cafe setups shaped around how you live and work." cards={['Living room', 'Bedroom', 'Modular kitchen (UPVC & Plywood)', 'False ceiling & lighting', 'Cafe setups', 'Commercial interiors']} images={interiorDesignImages} />} />
+          <Route path="/fabrication" element={<SectionPage title="Fabrication (MS & SS)" eyebrow="CUSTOM MS & SS METALWORK" intro="Precision MS and SS fabrication for gates, railings, stairs, cafe structures and architectural metalwork." cards={['MS & SS steel gates', 'Decorative gates', 'SS & MS railings', 'Staircases', 'PEB & steel structures', 'Roofing & cafe frames']} images={fabricationImages} />} />
           <Route path="/about" element={<SectionPage title="About Sreevan" eyebrow="OUR STUDIO" intro="We combine practical construction expertise with modern visual planning." cards={['Design-led planning', 'Premium materials', 'Precision execution', 'Clear communication']} images={aboutImages} showClients />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/contact" element={<QuotePage />} />
