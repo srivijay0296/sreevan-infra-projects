@@ -650,50 +650,235 @@ function ClientsSection() {
   )
 }
 
-type DetailCardImage = { src: string; alt: string }
+type DetailCardImage = {
+  src: string
+  alt: string
+  summary?: string
+  highlights?: string[]
+  videoUrl?: string
+}
 
 const interiorDesignImages: DetailCardImage[] = [
-  { src: '/images/interior-slat-living-room.jpg', alt: 'Modern living room with vertical wooden slat divider and stone wall' },
-  { src: '/images/interior-wood-cove-living.jpg', alt: 'Warm residential living room with wood cove ceiling and Venetian blinds' },
-  { src: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles and LED false ceiling' },
-  { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Duplex living room with floating wood staircase and TV console' },
-  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern turnkey cafe interior with custom wood counter and seating' },
-  { src: '/images/interior-open-plan-living.jpg', alt: 'Bright open-plan living space with neutral palette and chandelier' },
+  { src: '/images/interior-slat-living-room.jpg', alt: 'Modern living room with vertical wooden slat divider and stone wall', summary: 'Warm living space combining vertical timber slats, stone cladding, acoustic wall finishes and layered ambient lighting.', highlights: ['Timber slat partition', 'Natural stone feature wall', 'Custom wall painting & textures', 'Warm recessed lighting'] },
+  { src: '/images/interior-wood-cove-living.jpg', alt: 'Warm residential living room with wood cove ceiling and Venetian blinds', summary: 'Cosy residential living concept featuring timber cove false ceiling, charcoal accent walls and built-in plywood shelving.', highlights: ['Wood cove false ceiling', 'Built-in plywood cabinetry', 'Venetian blinds & flooring', 'Matte accent wall painting'] },
+  { src: '/images/modular-kitchen-gloss.jpg', alt: 'Glossy taupe modular kitchen with black Gola profiles and LED false ceiling', summary: 'High-gloss UPVC and plywood modular kitchen with black Gola profiles, quartz countertop, backlit shelving and linear LED false ceiling.', highlights: ['UPVC & plywood cabinets', 'Linear LED profile ceiling', 'Quartz countertop & chimney', 'Soft-close hardware'] },
+  { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Duplex living room with floating wood staircase and TV console', summary: 'Seamless duplex layout connecting a floating wood-and-steel staircase with a full-width minimalist TV console.', highlights: ['MS/SS staircase framing', 'Floating media console', 'Open-plan zoning', 'Warm neutral palette'] },
+  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern turnkey cafe interior with custom wood counter and seating', summary: 'Complete cafe interior pairing custom wood counters, black track lighting, geometric pendants and durable seating.', highlights: ['Custom coffee bar counter', 'Track & pendant lighting', 'MS frame seating', 'Backlit display shelving'] },
+  { src: '/images/interior-open-plan-living.jpg', alt: 'Bright open-plan living space with neutral palette and chandelier', summary: 'Open-plan living and dining hall anchored by a sculptural chandelier, neutral wall finishes and floating timber staircase.', highlights: ['Open-plan spatial flow', 'False ceiling & spotlights', 'Glass balustrade stairs', 'Designer paint finishes'] },
 ]
 
 const cafeSetupImages: DetailCardImage[] = [
-  { src: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone feature wall and black steel mezzanine staircase' },
-  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern wood and black coffee shop interior with geometric pendant lighting' },
-  { src: '/images/cafe-olive-counter.jpg', alt: 'Cafe interior with olive accent wall and glossy black tiled espresso counter' },
-  { src: '/images/cafe-industrial-espresso.jpg', alt: 'Industrial cafe with dark matte ceiling and curved mosaic coffee bar' },
-  { src: '/images/cafe-green-wall.jpg', alt: 'Cafe interior featuring artificial green wall and slatted wood false ceiling' },
-  { src: '/images/cafe-cozy-boutique.jpg', alt: 'Compact cozy cafe setup with tufted teal bench seating and pastry showcase' },
+  { src: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone feature wall and black steel mezzanine staircase', summary: 'Grand double-height turnkey cafe featuring an MS/SS mezzanine structure, stone feature wall, timber bar counter and halo globe chandeliers.', highlights: ['MS & SS mezzanine frame', 'Custom timber service bar', 'Stone wall & acoustic ceiling', 'Architectural globe lighting'] },
+  { src: '/images/cafe-modern-wood.jpg', alt: 'Modern wood and black coffee shop interior with geometric pendant lighting', summary: 'Contemporary coffee shop designed for smooth customer flow with warm oak bar counters, black metal seating and backlit shelves.', highlights: ['Plywood & oak bar counter', 'Geometric pendant lights', 'Powder-coated MS frames', 'Menu board & branding wall'] },
+  { src: '/images/cafe-olive-counter.jpg', alt: 'Cafe interior with olive accent wall and glossy black tiled espresso counter', summary: 'Inviting neighbourhood cafe combining matte olive wall painting, subway-tiled espresso bar, track spotlights and industrial chairs.', highlights: ['Matte accent wall painting', 'Tiled espresso counter', 'Track lighting layout', 'Chalkboard menu & shelves'] },
+  { src: '/images/cafe-industrial-espresso.jpg', alt: 'Industrial cafe with dark matte ceiling and curved mosaic coffee bar', summary: 'Refined industrial espresso bar with dark matte ceiling finish, curved mosaic counter, warm display shelving and brick-pattern flooring.', highlights: ['Dark false ceiling finish', 'Curved tiled service bar', 'Warm sconce lighting', 'Patterned brick flooring'] },
+  { src: '/images/cafe-green-wall.jpg', alt: 'Cafe interior featuring artificial green wall and slatted wood false ceiling', summary: 'Vibrant biophilic cafe setup combining a vertical green feature wall, timber slat false ceiling and backlit overhead menu soffit.', highlights: ['Slatted wood false ceiling', 'Green feature wall panels', 'Backlit menu signage soffit', 'Compact table layout'] },
+  { src: '/images/cafe-cozy-boutique.jpg', alt: 'Compact cozy cafe setup with tufted teal bench seating and pastry showcase', summary: 'Space-smart boutique cafe setup maximising seating capacity with built-in bench seating, glass pastry showcase and warm pendant lights.', highlights: ['Built-in bench seating', 'Glass pastry counter', 'Warm layered lighting', 'Budget-friendly turnkey fitout'] },
 ]
 
 const fabricationImages: DetailCardImage[] = [
-  { src: '/images/exterior-gold-white-villa.jpg', alt: 'Modern villa with decorative wrought iron steel gate' },
-  { src: '/images/exterior-before-after-white.jpg', alt: 'Renovated home exterior with contemporary metal pergola and gates' },
-  { src: '/images/interior-open-plan-living.jpg', alt: 'Floating staircase with glass balustrade and steel fittings' },
-  { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Architectural wood and steel staircase fabrication reference' },
-  { src: '/images/fabrication-workshop.webp', alt: 'Steel fabrication workshop machinery' },
-  { src: '/images/project-custom-fabrication.webp', alt: 'Precision finishing and structural framing equipment' },
+  { src: '/images/exterior-gold-white-villa.jpg', alt: 'Modern villa with decorative wrought iron steel gate', summary: 'Custom-fabricated MS and SS entrance gates engineered for security, weather resistance and architectural appeal.', highlights: ['Custom MS/SS gate design', 'Anti-rust primer & coating', 'Precision welding finish', 'Site measurement & fitting'] },
+  { src: '/images/exterior-before-after-white.jpg', alt: 'Renovated home exterior with contemporary metal pergola and gates', summary: 'Exterior metal pergolas, balcony frames and matching gate work paired with modern repainting.', highlights: ['Roof & balcony pergolas', 'Structural MS/SS frames', 'Powder-coated finishes', 'Integrated exterior makeover'] },
+  { src: '/images/interior-open-plan-living.jpg', alt: 'Floating staircase with glass balustrade and steel fittings', summary: 'Architectural stainless steel railings and toughened glass balustrades crafted for crisp modern interiors.', highlights: ['304-grade SS railings', 'Toughened glass clamps', 'Staircase & balcony safety', 'Brushed or mirror polish'] },
+  { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Architectural wood and steel staircase fabrication reference', summary: 'Heavy-duty steel stringer staircases finished cleanly with wooden treads and concealed anchors.', highlights: ['Load-tested MS structure', 'Wood & steel integration', 'Clean welded joints', 'Custom site dimensions'] },
+  { src: '/images/fabrication-workshop.webp', alt: 'Steel fabrication workshop machinery', summary: 'In-house fabrication setup supporting industrial sheds, PEB structure buildings and custom frames.', highlights: ['PEB structure fabrication', 'Industrial shed trusses', 'Sheet metal cutting & bending', 'Quality-checked assembly'] },
+  { src: '/images/project-custom-fabrication.webp', alt: 'Precision finishing and structural framing equipment', summary: 'End-to-end structural and cafe metalwork delivered from workshop fabrication to on-site installation.', highlights: ['Cafe counter steel frames', 'Canopies & signage frames', 'On-site erection team', 'Timely project handover'] },
 ]
 
 const aboutImages: DetailCardImage[] = [
-  { src: '/images/interior-open-plan-living.jpg', alt: 'Design-led open-plan interior planning' },
-  { src: '/images/interior-slat-living-room.jpg', alt: 'Premium timber, stone and upholstery finishes' },
-  { src: '/images/fabrication-workshop.webp', alt: 'Precision fabrication and execution workshop' },
-  { src: '/images/exterior-gold-white-villa.jpg', alt: 'Completed architectural exterior elevation reference' },
+  { src: '/images/interior-open-plan-living.jpg', alt: 'Design-led open-plan interior planning', summary: 'Every project starts with practical space planning, colour direction and clear finish selection before work begins.', highlights: ['Site consultation & layout', 'Material & colour planning', 'Transparent quotation', 'Dedicated supervision'] },
+  { src: '/images/interior-slat-living-room.jpg', alt: 'Premium timber, stone and upholstery finishes', summary: 'We work with durable UPVC, plywood, SS/MS steel and weather-ready paints tailored to Indian climates.', highlights: ['Quality plywood & UPVC', 'Branded interior/exterior paints', 'MS & SS structural steel', 'Clean finishing standards'] },
+  { src: '/images/fabrication-workshop.webp', alt: 'Precision fabrication and execution workshop', summary: 'Coordinated execution across painting, false ceiling, carpentry, cafe setups and fabrication under one roof.', highlights: ['Single-team coordination', 'In-house MS/SS workshop', 'Residential & commercial', 'On-schedule delivery'] },
+  { src: '/images/exterior-gold-white-villa.jpg', alt: 'Completed architectural exterior elevation reference', summary: 'Serving clients across Krishnagiri, Salem, Barugur, Tharamangalam, Mecheri and Hindupur.', highlights: ['Turf & infra projects', 'PEB structure buildings', 'Commercial & textile units', 'Turnkey cafe setups'] },
 ]
 
 function SectionPage({ title, eyebrow, intro, cards, images, showClients = false }: { title: string; eyebrow: string; intro: string; cards: string[]; images?: DetailCardImage[]; showClients?: boolean }) {
-  return <main className="content-page"><header className="page-hero"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p></header><section className="section detail-grid">{cards.map((card, i) => {
-    const image = images?.[i]
-    return <article className={image ? 'detail-card detail-card-with-image' : 'detail-card'} key={card}>
-      {image && <img className="detail-card-image" src={image.src} alt={image.alt} loading="lazy" />}
-      <div className="detail-card-content"><span>0{i + 1}</span><h2>{card}</h2><Link to="/quote">Enquire <ArrowRight size={16} /></Link></div>
-    </article>
-  })}</section>{showClients && <ClientsSection />}</main>
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const { preferences } = useSitePreferences()
+  const reduceMotion = preferences.motion === 'reduced'
+  const hasSlides = Boolean(images && images.length > 0)
+  const activeImage = selectedIndex !== null && images ? images[selectedIndex] : null
+  const activeCardTitle = selectedIndex !== null ? cards[selectedIndex] : ''
+
+  useEffect(() => {
+    if (selectedIndex === null || !hasSlides || !isPlaying || reduceMotion || !images) return
+    const timer = window.setInterval(() => {
+      setSelectedIndex(current => (current === null ? null : (current + 1) % images.length))
+    }, 5200)
+    return () => window.clearInterval(timer)
+  }, [selectedIndex, hasSlides, isPlaying, reduceMotion, images])
+
+  useEffect(() => {
+    if (selectedIndex === null) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedIndex(null)
+      if (!images) return
+      if (event.key === 'ArrowRight') setSelectedIndex(current => (current === null ? null : (current + 1) % images.length))
+      if (event.key === 'ArrowLeft') setSelectedIndex(current => (current === null ? null : (current - 1 + images.length) % images.length))
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedIndex, images])
+
+  const openCard = (index: number) => {
+    if (!images?.[index]) return
+    setSelectedIndex(index)
+    setIsPlaying(true)
+  }
+
+  const moveSlide = (direction: -1 | 1) => {
+    if (!images || selectedIndex === null) return
+    setSelectedIndex((selectedIndex + direction + images.length) % images.length)
+  }
+
+  const whatsappNumber = siteConfig.contact.whatsappNumber.replace(/\D/g, '')
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I would like to enquire about ${activeCardTitle} (${title}).`)}`
+    : ''
+
+  return (
+    <main className="content-page">
+      <header className="page-hero"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p></header>
+      <section className="section detail-grid">
+        {cards.map((card, i) => {
+          const image = images?.[i]
+          return (
+            <article className={image ? 'detail-card detail-card-with-image detail-card-interactive' : 'detail-card'} key={card}>
+              {image && (
+                <button type="button" className="detail-card-media-btn" onClick={() => openCard(i)} aria-label={`Open 3D walkthrough for ${card}`}>
+                  <img className="detail-card-image" src={image.src} alt={image.alt} loading="lazy" />
+                  <span className="detail-card-play-badge" aria-hidden="true">
+                    <Play size={14} /> 3D Walkthrough
+                  </span>
+                </button>
+              )}
+              <div className="detail-card-content">
+                <span>0{i + 1}</span>
+                <h2>{card}</h2>
+                <div className="detail-card-actions">
+                  {image ? (
+                    <button type="button" className="detail-card-explore" onClick={() => openCard(i)}>
+                      Explore 3D View <Play size={13} aria-hidden="true" />
+                    </button>
+                  ) : null}
+                  <Link to={`/quote?service=${encodeURIComponent(card)}`}>Enquire <ArrowRight size={16} /></Link>
+                </div>
+              </div>
+            </article>
+          )
+        })}
+      </section>
+      {showClients && <ClientsSection />}
+
+      <AnimatePresence>
+        {selectedIndex !== null && activeImage && images && (
+          <motion.div
+            className="walkthrough-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeCardTitle} 3D walkthrough`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.28 }}
+            onClick={event => { if (event.target === event.currentTarget) setSelectedIndex(null) }}
+          >
+            <motion.div
+              className="walkthrough-modal"
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.92, rotateX: 8, y: 24 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94, rotateX: -5, y: 18 }}
+              transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <button type="button" className="icon-button walkthrough-close" onClick={() => setSelectedIndex(null)} aria-label="Close walkthrough">
+                <X size={20} />
+              </button>
+
+              <div className="walkthrough-stage">
+                {activeImage.videoUrl ? (
+                  <video className="walkthrough-video" src={activeImage.videoUrl} controls autoPlay muted loop playsInline />
+                ) : (
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeImage.src}
+                      className={reduceMotion || !isPlaying ? 'walkthrough-image' : 'walkthrough-image walkthrough-motion-3d'}
+                      src={activeImage.src}
+                      alt={activeImage.alt}
+                      initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={reduceMotion ? undefined : { opacity: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.6, ease: 'easeOut' }}
+                    />
+                  </AnimatePresence>
+                )}
+                <div className="walkthrough-stage-overlay" aria-hidden="true" />
+                <div className="walkthrough-stage-top">
+                  <span className="walkthrough-live-pill">
+                    <i /> {isPlaying && !reduceMotion ? '3D WALKTHROUGH PLAYING' : '3D WALKTHROUGH PAUSED'}
+                  </span>
+                  <span className="walkthrough-counter">
+                    {String(selectedIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+                  </span>
+                </div>
+                <div className="walkthrough-stage-controls">
+                  <button type="button" className="icon-button" onClick={() => moveSlide(-1)} aria-label="Previous setup"><ChevronLeft size={18} /></button>
+                  <button type="button" className="icon-button" onClick={() => setIsPlaying(value => !value)} aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}>
+                    {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+                  </button>
+                  <button type="button" className="icon-button" onClick={() => moveSlide(1)} aria-label="Next setup"><ChevronRight size={18} /></button>
+                </div>
+                <div className="walkthrough-progress" aria-hidden="true">
+                  <motion.span
+                    key={`${selectedIndex}-${isPlaying}-${reduceMotion}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: isPlaying && !reduceMotion ? 1 : 0 }}
+                    transition={{ duration: isPlaying && !reduceMotion ? 5.2 : 0, ease: 'linear' }}
+                  />
+                </div>
+              </div>
+
+              <div className="walkthrough-info">
+                <span className="eyebrow">{eyebrow} · 0{selectedIndex + 1}</span>
+                <h2>{activeCardTitle}</h2>
+                <p className="walkthrough-summary">{activeImage.summary ?? intro}</p>
+                {activeImage.highlights && activeImage.highlights.length > 0 && (
+                  <ul className="walkthrough-highlights">
+                    {activeImage.highlights.map(item => (
+                      <li key={item}><span>✦</span> {item}</li>
+                    ))}
+                  </ul>
+                )}
+                <div className="walkthrough-thumbs" aria-label="Switch setup">
+                  {images.map((item, index) => (
+                    <button
+                      key={`${item.src}-${index}`}
+                      type="button"
+                      className={selectedIndex === index ? 'active' : ''}
+                      onClick={() => setSelectedIndex(index)}
+                      aria-label={`View ${cards[index]}`}
+                    >
+                      <img src={item.src} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+                <div className="walkthrough-cta">
+                  <Link className="button primary" to={`/quote?service=${encodeURIComponent(activeCardTitle)}`} onClick={() => setSelectedIndex(null)}>
+                    Request quote <ArrowRight size={16} />
+                  </Link>
+                  {whatsappUrl && (
+                    <a className="button ghost" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle size={16} /> WhatsApp
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  )
 }
 
 function EnquiryForm() {
