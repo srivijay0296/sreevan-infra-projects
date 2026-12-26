@@ -787,6 +787,35 @@ function ScrollToTop() {
   return null
 }
 
+function MobileQuickBar() {
+  const phoneHref = siteConfig.contact.phone.replace(/\s+/g, '')
+  const whatsappNumber = siteConfig.contact.whatsappNumber.replace(/\D/g, '')
+  const whatsappHref = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I would like to discuss a project.`)}`
+    : ''
+
+  return (
+    <nav className="mobile-quick-bar" aria-label="Quick contact actions">
+      {siteConfig.contact.phone && (
+        <a href={`tel:${phoneHref}`} className="mobile-quick-action">
+          <Phone size={18} aria-hidden="true" />
+          <span>Call</span>
+        </a>
+      )}
+      {whatsappHref && (
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mobile-quick-action mobile-quick-whatsapp">
+          <MessageCircle size={18} aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      )}
+      <Link to="/quote" className="mobile-quick-action mobile-quick-quote">
+        <ArrowRight size={18} aria-hidden="true" />
+        <span>Get Quote</span>
+      </Link>
+    </nav>
+  )
+}
+
 function AppContent() {
   const { preferences } = useSitePreferences()
 
@@ -812,6 +841,7 @@ function AppContent() {
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
+        <MobileQuickBar />
       </div>
     </MotionConfig>
   )
