@@ -356,6 +356,13 @@ function PanelSection({ title, children }: { title: string; children: React.Reac
 
 const designSlides = [
   {
+    title: 'Industrial mezzanine flooring & PEB structure',
+    tag: 'MEZZANINE FLOORING · PALASAMUDRAM',
+    description: 'Multi-level industrial steel mezzanine floors, decking sheets, bracing and access stairs engineered inside PEB warehouses.',
+    image: '/images/mezzanine-flooring-1.jpg',
+    alt: 'Multi-level industrial steel mezzanine flooring and PEB structure building in Palasamudram',
+  },
+  {
     title: 'Glossy modular kitchen & LED ceiling',
     tag: 'UPVC, PLYWOOD & FALSE CEILING',
     description: 'High-gloss modular kitchen with black Gola profiles, quartz countertop, illuminated shelving and linear LED false ceiling.',
@@ -722,8 +729,13 @@ const fabricationImages: DetailCardImage[] = [
   { src: '/images/exterior-before-after-white.jpg', alt: 'Renovated home exterior with contemporary metal pergola and gates', summary: 'Exterior metal pergolas, balcony frames and matching gate work paired with modern repainting.', highlights: ['Roof & balcony pergolas', 'Structural MS/SS frames', 'Powder-coated finishes', 'Integrated exterior makeover'] },
   { src: '/images/interior-open-plan-living.jpg', alt: 'Floating staircase with glass balustrade and steel fittings', summary: 'Architectural stainless steel railings and toughened glass balustrades crafted for crisp modern interiors.', highlights: ['304-grade SS railings', 'Toughened glass clamps', 'Staircase & balcony safety', 'Brushed or mirror polish'] },
   { src: '/images/interior-staircase-tv-lounge.jpg', alt: 'Architectural wood and steel staircase fabrication reference', summary: 'Heavy-duty steel stringer staircases finished cleanly with wooden treads and concealed anchors.', highlights: ['Load-tested MS structure', 'Wood & steel integration', 'Clean welded joints', 'Custom site dimensions'] },
-  { src: '/images/fabrication-workshop.webp', alt: 'Steel fabrication workshop machinery', summary: 'In-house fabrication setup supporting industrial sheds, PEB structure buildings and custom frames.', highlights: ['PEB structure fabrication', 'Industrial shed trusses', 'Sheet metal cutting & bending', 'Quality-checked assembly'] },
+  { src: '/images/mezzanine-flooring-1.jpg', alt: 'Multi-level steel mezzanine flooring and PEB structure building in Palasamudram', summary: 'Heavy-duty industrial steel mezzanine flooring and PEB structure fabrication engineered for factories and warehouses.', highlights: ['Multi-level steel mezzanine', 'Profiled decking sheets', 'PEB structure integration', 'On-site erection team'], videoUrl: '/videos/mezzanine-flooring-video.mp4' },
   { src: '/images/project-custom-fabrication.webp', alt: 'Precision finishing and structural framing equipment', summary: 'End-to-end structural and cafe metalwork delivered from workshop fabrication to on-site installation.', highlights: ['Cafe counter steel frames', 'Canopies & signage frames', 'On-site erection team', 'Timely project handover'] },
+]
+
+const mezzanineFlooringImages: DetailCardImage[] = [
+  { src: '/images/mezzanine-flooring-1.jpg', alt: 'Multi-level industrial steel mezzanine flooring and PEB structure building in Palasamudram', summary: 'Real project showcase from Palasamudram, Andhra Pradesh — multi-level steel mezzanine flooring integrated into a high-clearance PEB warehouse with loading bays and bracing.', highlights: ['Heavy-duty MS/PEB steel columns', 'Corrugated deck slab system', 'Cross-bracing & wind stability', 'Live site walkthrough video'], videoUrl: '/videos/mezzanine-flooring-video.mp4' },
+  { src: '/images/mezzanine-flooring-2.jpg', alt: 'Wide elevation view of structural steel mezzanine deck and roof truss in Palasamudram', summary: 'Wide elevation of the structural steel mezzanine deck featuring roof trusses, natural daylight skylights, internal steel staircase and insulated wall cladding.', highlights: ['Custom access staircases', 'Skylight roofing panels', 'Insulated facade cladding', 'Maximised vertical floor space'], videoUrl: '/videos/mezzanine-flooring-video.mp4' },
 ]
 
 const aboutImages: DetailCardImage[] = [
@@ -794,7 +806,7 @@ function SectionPage({ title, eyebrow, intro, cards, images, showClients = false
 function EnquiryForm() {
   const [searchParams] = useSearchParams()
   const requestedService = searchParams.get('service')
-  const availableServices = ['False Ceiling', 'Fabrication (MS & SS Works)', 'Painting', 'Interior UPVC & Plywood Works', 'Cafe Setups', 'Residential Construction', 'Commercial Construction', 'Interior Design', 'Exterior Design', 'Interior Painting', 'Exterior Painting', 'Modular Kitchen', 'Flooring', 'Renovation', 'Office Interior', 'Factory Construction', 'Workshop Fabrication (MS & SS Works)', 'Architectural Visualization', 'Fabrication']
+  const availableServices = ['Mezzanine Flooring', 'False Ceiling', 'Fabrication (MS & SS Works)', 'Painting', 'Interior UPVC & Plywood Works', 'Cafe Setups', 'Residential Construction', 'Commercial Construction', 'Interior Design', 'Exterior Design', 'Interior Painting', 'Exterior Painting', 'Modular Kitchen', 'Flooring', 'Renovation', 'Office Interior', 'Factory Construction', 'Workshop Fabrication (MS & SS Works)', 'Architectural Visualization', 'Fabrication']
   const [form, setForm] = useState({
     name: '',
     mobile: '',
@@ -862,6 +874,7 @@ function Footer() {
           <Link to="/interior-design">UPVC, Plywood & False Ceiling</Link>
           <Link to="/painting-studio">Interior & Exterior Painting</Link>
           <Link to="/fabrication">MS & SS Fabrication</Link>
+          <Link to="/mezzanine-flooring">Mezzanine Flooring</Link>
           <Link to="/cafe-setups">Cafe Setups</Link>
           <Link to="/design-studio">Painting Visualization Studio</Link>
         </div>
@@ -893,6 +906,7 @@ function PageMetadata() {
       '/exterior-painting': 'Exterior Painting',
       '/office-interior': 'Office Interior',
       '/fabrication': 'Fabrication',
+      '/mezzanine-flooring': 'Mezzanine Flooring',
       '/cafe-setups': 'Cafe Setups',
       '/contact': 'Contact',
       '/quote': 'Request a Quote',
@@ -964,6 +978,7 @@ function AppContent() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/interior-design" element={<SectionPage title="Interior Design" eyebrow="UPVC, PLYWOOD & FALSE CEILING" intro="Thoughtful interiors, false ceilings, UPVC & plywood works and cafe setups shaped around how you live and work." cards={['Living room', 'Bedroom', 'Modular kitchen (UPVC & Plywood)', 'False ceiling & lighting', 'Cafe setups', 'Commercial interiors']} images={interiorDesignImages} />} />
           <Route path="/fabrication" element={<SectionPage title="Fabrication (MS & SS)" eyebrow="CUSTOM MS & SS METALWORK" intro="Precision MS and SS fabrication for gates, railings, stairs, cafe structures and architectural metalwork." cards={['MS & SS steel gates', 'Decorative gates', 'SS & MS railings', 'Staircases', 'PEB & steel structures', 'Roofing & cafe frames']} images={fabricationImages} />} />
+          <Route path="/mezzanine-flooring" element={<SectionPage title="Mezzanine Flooring" eyebrow="PEB & STRUCTURAL STEEL" intro="Engineered multi-level industrial steel mezzanine flooring and PEB structures built to double usable warehouse and factory floor space." cards={['Industrial mezzanine floor', 'PEB deck & roof elevation']} images={mezzanineFlooringImages} />} />
           <Route path="/cafe-setups" element={<SectionPage title="Cafe Setups" eyebrow="TURNKEY CAFE INTERIORS" intro="Complete cafe setups combining counters, seating, lighting, false ceilings, painting and custom MS/SS fabrication." cards={['Mezzanine & large cafes', 'Modern coffee bars', 'Espresso & tea counters', 'Industrial cafe themes', 'Green wall & ceiling setups', 'Compact boutique cafes']} images={cafeSetupImages} />} />
           <Route path="/about" element={<SectionPage title="About Sreevan" eyebrow="OUR STUDIO" intro="We combine practical construction expertise with modern visual planning." cards={['Design-led planning', 'Premium materials', 'Precision execution', 'Clear communication']} images={aboutImages} showClients />} />
           <Route path="/projects" element={<ProjectsPage />} />

@@ -34,12 +34,12 @@ export default function WalkthroughModal({ items, selectedIndex, onSelect }: Wal
   }
 
   useEffect(() => {
-    if (selectedIndex === null || items.length <= 1 || !isPlaying || reduceMotion) return
+    if (selectedIndex === null || items.length <= 1 || !isPlaying || reduceMotion || activeItem?.videoUrl) return
     const timer = window.setInterval(() => {
       onSelect((selectedIndex + 1) % items.length)
     }, 5200)
     return () => window.clearInterval(timer)
-  }, [selectedIndex, items.length, isPlaying, reduceMotion, onSelect])
+  }, [selectedIndex, items.length, isPlaying, reduceMotion, onSelect, activeItem?.videoUrl])
 
   useEffect(() => {
     if (selectedIndex === null) return

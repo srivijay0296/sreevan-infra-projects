@@ -13,6 +13,7 @@
 - [Services](/services): Full list of 16 construction, interior, painting, ceiling, cafe, and fabrication services.
 - [Interior Design](/interior-design): Living room, bedroom, UPVC & plywood modular kitchen, false ceiling, cafe setups, and commercial interiors.
 - [Cafe Setups](/cafe-setups): Turnkey cafe interiors with interactive 3D walkthrough previews.
+- [Mezzanine Flooring](/mezzanine-flooring): Industrial steel mezzanine flooring & PEB structure buildings with project photos and walkthrough video.
 - [Fabrication (MS & SS)](/fabrication): Custom MS & SS gates, railings, staircases, PEB structures, and frames.
 - [Projects](/projects): Filterable project gallery with interactive 3D walkthrough previews.
 - [Painting Visualization Studio](/painting-studio): Interactive wall colour preview with before/after split view.

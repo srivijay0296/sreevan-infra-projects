@@ -5,6 +5,7 @@ export const projectCategories = [
   'Office',
   'Cafe Setups',
   'Workshop',
+  'Mezzanine Flooring',
   'Factory',
   'Exterior Painting',
   'Commercial',
@@ -20,9 +21,12 @@ export type Project = {
   image: string
   alt: string
   description: string
+  videoUrl?: string
 }
 
 export const projects: Project[] = [
+  { title: 'Industrial mezzanine floor — Palasamudram', category: 'Mezzanine Flooring', image: '/images/mezzanine-flooring-1.jpg', alt: 'Multi-level steel mezzanine flooring and PEB structure building in Palasamudram, Andhra Pradesh', description: 'Heavy-duty multi-level industrial steel mezzanine flooring integrated into a PEB warehouse structure with profiled deck sheets, cross-bracing and loading bays.', videoUrl: '/videos/mezzanine-flooring-video.mp4' },
+  { title: 'PEB mezzanine deck elevation — Palasamudram', category: 'Mezzanine Flooring', image: '/images/mezzanine-flooring-2.jpg', alt: 'Wide elevation view of structural steel mezzanine deck and roof truss in Palasamudram', description: 'Full-span structural steel mezzanine deck featuring high-clearance roof trusses, skylights, access staircase and insulated cladding.', videoUrl: '/videos/mezzanine-flooring-video.mp4' },
   { title: 'Double-height mezzanine cafe', category: 'Cafe Setups', image: '/images/cafe-mezzanine-hall.jpg', alt: 'Double-height cafe interior with stone feature wall, black steel mezzanine staircase and globe ring lighting', description: 'Turnkey large-format cafe combining MS/SS structural mezzanine framing, custom timber counter, stone wall and architectural globe chandeliers.' },
   { title: 'Modern wood & black cafe', category: 'Cafe Setups', image: '/images/cafe-modern-wood.jpg', alt: 'Contemporary coffee shop interior with light oak seating, black track lights and geometric pendants', description: 'Clean cafe layout featuring custom wood bar counter, geometric pendant lighting, black metal frames and warm backlit shelving.' },
   { title: 'Olive & tiled espresso cafe', category: 'Cafe Setups', image: '/images/cafe-olive-counter.jpg', alt: 'Cafe interior with olive-green accent wall, glossy black tiled coffee counter and wood dining tables', description: 'Warm neighbourhood cafe pairing matte olive wall painting, subway-tiled espresso bar, chalkboard menu wall and industrial seating.' },

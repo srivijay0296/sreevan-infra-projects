@@ -4,6 +4,7 @@ export type Service = {
   alt: string
   description: string
   benefit: string
+  videoUrl?: string
 }
 
 export const services: Service[] = [
@@ -18,6 +19,7 @@ export const services: Service[] = [
   { title: 'Flooring', image: '/images/interior-open-plan-living.jpg', alt: 'Bright open-plan living room featuring wide-plank wooden flooring', description: 'Choose flooring finishes to suit your space and its use.', benefit: 'Materials selected to complement the interior scheme.' },
   { title: 'Renovation', image: '/images/exterior-before-after-white.jpg', alt: 'Before and after home exterior renovation makeover', description: 'Plan room and facade updates around your needs, budget and existing space.', benefit: 'A clear, room-by-room transformation plan.' },
   { title: 'Office Interior', image: '/images/office-interior.webp', alt: 'Office interior planning reference', description: 'Create a welcoming, functional setting for focused work.', benefit: 'A layout that supports work and shared spaces.' },
+  { title: 'Mezzanine Flooring', image: '/images/mezzanine-flooring-1.jpg', alt: 'Multi-level industrial steel mezzanine flooring and PEB structure building in Palasamudram', description: 'Heavy-duty industrial steel mezzanine floors, decking sheets, structural columns and staircases built inside PEB sheds and warehouses.', benefit: 'Double your usable floor space with engineered MS/PEB steel framing.', videoUrl: '/videos/mezzanine-flooring-video.mp4' },
   { title: 'Factory Construction', image: '/images/project-office-workspace.webp', alt: 'Factory workspace reference', description: 'Plan a practical facility with a focus on workflow and working space.', benefit: 'Space planning informed by operations.' },
   { title: 'Interior UPVC & Plywood Works', image: '/images/interior-apartment-kitchen.jpg', alt: 'Custom interior plywood and UPVC cabinetry with open living finish', description: 'Wardrobes, modular kitchens, TV units, partitions and cabinetry crafted in quality UPVC and plywood.', benefit: 'Termite-resistant UPVC and durable plywood finishes built to last.' },
   { title: 'Cafe Setups', image: '/images/cafe-modern-wood.jpg', alt: 'Modern cafe interior setup with custom wood counter, seating and pendant lighting', description: 'Turnkey cafe interiors including counters, seating layouts, lighting, false ceilings and custom fabrication.', benefit: 'Cohesive ambiance designed to attract and welcome guests.' },

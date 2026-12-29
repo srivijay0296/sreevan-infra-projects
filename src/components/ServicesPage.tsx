@@ -12,6 +12,7 @@ const walkthroughItems: WalkthroughItem[] = services.map((service, index) => ({
   alt: service.alt,
   summary: service.description,
   highlights: [service.benefit, 'Site measurement & planning', 'Transparent quotation', 'Skilled execution team'],
+  videoUrl: service.videoUrl,
   serviceName: service.title,
 }))
 

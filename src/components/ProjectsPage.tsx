@@ -16,6 +16,7 @@ const walkthroughItems: WalkthroughItem[] = projects.map(project => ({
     'Free site consultation',
     'Turnkey execution available',
   ],
+  videoUrl: project.videoUrl,
   serviceName: project.category,
 }))
 
